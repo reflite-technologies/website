@@ -31,6 +31,36 @@ video {
     max-width: 100%;
 }
 
+.image-loading::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: 8px;
+    background: linear-gradient(100deg, #e8edf5 25%, #f5f7fa 42%, #e8edf5 60%);
+    background-size: 200% 100%;
+    animation: image-skeleton-shimmer 1.4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.logo,
+#about .image,
+#contacts .footer-brand {
+    position: relative;
+}
+
+@keyframes image-skeleton-shimmer {
+    to {
+        background-position-x: -200%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .image-loading::after {
+        animation: none;
+    }
+}
+
 section {
     scroll-margin-top: 72px;
 }
@@ -55,6 +85,7 @@ header {
 .logo img {
     display: block;
     width: 190px;
+    height: auto;
 }
 
 nav {
@@ -114,7 +145,7 @@ nav ul .active a {
     width: 100%;
     background:
         linear-gradient(90deg, rgba(4, 24, 63, 0.94) 0%, rgba(7, 30, 79, 0.82) 48%, rgba(7, 30, 79, 0.38) 100%),
-        url(IMAGES/bg-home.jpg) center/cover no-repeat;
+        url(IMAGES/bg-home.webp) center/cover no-repeat;
 }
 
 #home .container {
@@ -287,7 +318,7 @@ nav ul .active a {
     #home {
         background:
             linear-gradient(90deg, rgba(4, 24, 63, 0.94), rgba(7, 30, 79, 0.72)),
-            url(IMAGES/bg-home.jpg) 58% center/cover no-repeat;
+            url(IMAGES/bg-home.webp) 58% center/cover no-repeat;
     }
 
     #home .container {
@@ -912,6 +943,10 @@ nav ul .active a {
     object-fit: cover;
     border-radius: 18px;
     box-shadow: 0 24px 60px rgba(7, 29, 73, 0.16);
+}
+#about .image-loading .guarantee,
+#about .image-loading .experience-card {
+    z-index: 2;
 }
 #about .image::before {
     content: '';
@@ -2116,7 +2151,7 @@ nav ul .active a {
     min-height: 720px;
     background:
         linear-gradient(90deg, rgba(7, 29, 73, 0.98) 0%, rgba(7, 29, 73, 0.94) 48%, rgba(7, 29, 73, 0.82) 100%),
-        url(IMAGES/bg-home.jpg) center/cover no-repeat;
+        url(IMAGES/bg-home.webp) center/cover no-repeat;
     background-position: center calc(50% + var(--contact-bg-offset, 0px));
     background-size: cover;
     will-change: background-position;
@@ -2366,6 +2401,10 @@ nav ul .active a {
 #contacts footer img {
     width: 150px;
     height: auto;
+    display: block;
+}
+
+#contacts .footer-brand {
     display: block;
 }
 

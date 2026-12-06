@@ -1,3 +1,17 @@
+document.querySelectorAll("img[data-skeleton]").forEach((image) => {
+    const loadingPlaceholder = image.parentElement;
+    const clearPlaceholder = () => loadingPlaceholder?.classList.remove("image-loading");
+
+    image.addEventListener("load", clearPlaceholder, { once: true });
+    image.addEventListener("error", clearPlaceholder, { once: true });
+
+    if (image.complete) {
+        clearPlaceholder();
+    } else {
+        loadingPlaceholder?.classList.add("image-loading");
+    }
+});
+
 const typedText = document.querySelector("#typed-text");
 
 if (typedText) {
